@@ -1,0 +1,13 @@
+[package]
+name = "final_project"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "final_project"
+crate-type = ["cdylib"]
+
+[dependencies]
+bincode-next = { version = "3.2.1", features = ["serde"] }
+pyo3 = "0.30.1"
+serde = { version = "1.0.230", features = ["derive" ] }

@@ -1,0 +1,1 @@
+std::iter::Map<std::slice::Iter<'_, pyo3::PyRef<'_, DBusType>>, {closure@src/lib.rs:22:46: 22:49}>
