@@ -1,1 +1,1 @@
-/home/amichaelc/school/os/final_project/target/debug/libfinal_project.so: /home/amichaelc/school/os/final_project/src/lib.rs
+/home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/target/debug/libfinal_project.so: /home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/src/lib.rs

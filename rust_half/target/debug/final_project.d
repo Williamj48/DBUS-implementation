@@ -1,1 +1,1 @@
-/home/amichaelc/school/os/final_project/target/debug/final_project: /home/amichaelc/school/os/final_project/src/main.rs
+/home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/target/debug/final_project: /home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/src/main.rs

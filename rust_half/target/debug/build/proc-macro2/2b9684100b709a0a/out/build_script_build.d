@@ -1,0 +1,5 @@
+/home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/target/debug/build/proc-macro2/2b9684100b709a0a/out/build_script_build.d: /home/archslayer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.107/build.rs
+
+/home/archslayer/main/MSU/curClass/opSys/Assignments/project/rust_half/target/debug/build/proc-macro2/2b9684100b709a0a/out/build_script_build: /home/archslayer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.107/build.rs
+
+/home/archslayer/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.107/build.rs:
