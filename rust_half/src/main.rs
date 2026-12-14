@@ -1,52 +1,9 @@
-// use final_project::Message;
-// use std::net::UdpSocket;
-// 
-// fn main() {
-//     let mut buf = [0; 4096];
-// 
-//     let sock = UdpSocket::bind("127.0.0.1:54321").unwrap();
-//     sock.connect("127.0.0.1:54322").unwrap();
-// 
-//     println!("Connected...");
-// 
-//     loop {
-//         println!("Waiting for data...");
-//         let _len = sock.recv(&mut buf).unwrap();
-//         // let msg = Message::deserialize(buf);
-//         // sock.send(msg.serialize());
-//         sock.send(&buf[.._len]).unwrap();
-//         println!("Sending data...");
-//     }
-// }
-
-// use std::os::unix::net::UnixDatagram;
-
-// fn main() {
-//     let mut buf = [0; 4096];
-// 
-//     let server_path = "/tmp/dbus_server.sock";
-//     let client_path = "/tmp/dbus_client.sock";
-// 
-//     let _ = std::fs::remove_file(server_path);
-// 
-//     let sock = UnixDatagram::bind(server_path).unwrap();
-//     sock.connect(client_path).unwrap();
-// 
-//     println!("Connected...");
-// 
-//     loop {
-//         println!("Waiting for data...");
-//         let len = sock.recv(&mut buf).unwrap();
-//         sock.send(&buf[..len]).unwrap();
-//         println!("Sending data...");
-//     }
-// }
-
 use std::net::UdpSocket;
 use std::os::unix::net::UnixDatagram;
 use std::thread;
 
 fn run_udp_daemon() {
+    // Start the UDP sender and listener
     let mut buf = [0; 4096];
     let sock = UdpSocket::bind("127.0.0.1:54321").unwrap();
     sock.connect("127.0.0.1:54322").unwrap();
@@ -59,6 +16,7 @@ fn run_udp_daemon() {
 }
 
 fn run_unix_daemon() {
+    // Start the Unix datagram listener and sender
     let mut buf = [0; 4096];
     let server_path = "/tmp/dbus_server.sock";
     let _ = std::fs::remove_file(server_path);
