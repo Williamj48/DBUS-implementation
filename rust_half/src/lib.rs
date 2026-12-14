@@ -2,7 +2,7 @@ use pyo3::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::net::UdpSocket;
 use std::os::fd::RawFd;
-use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
+use std::os::unix::net::UnixDatagram;
 use sendfd::{RecvWithFd, SendWithFd};
 
 const FD_SOCKET_PATH: &str = "/tmp/dbus_fd.sock";
@@ -93,7 +93,7 @@ bincode_next::config::standard())
 
 #[pyclass]
 struct DBusFdListener {
-    listener: UnixListener,
+    sock: UnixDatagram,
 }
 
 #[pymethods]
@@ -101,14 +101,13 @@ impl DBusFdListener {
     #[staticmethod]
     fn bind() -> Self {
         let _ = std::fs::remove_file(FD_SOCKET_PATH);
-        let listener = UnixListener::bind(FD_SOCKET_PATH).unwrap();
-        Self { listener }
+        let sock = UnixDatagram::bind(FD_SOCKET_PATH).unwrap();
+        Self { sock }
     }
 
     fn accept(&self) -> DBusFdConnection {
-        let (stream, _addr) = self.listener.accept().unwrap();
         DBusFdConnection {
-            stream,
+            sock: self.sock.try_clone().unwrap(),
             buf: [0; 4096],
         }
     }
@@ -116,7 +115,7 @@ impl DBusFdListener {
 
 #[pyclass]
 struct DBusFdConnection {
-    stream: UnixStream,
+    sock: UnixDatagram,
     buf: [u8; 4096],
 }
 
@@ -124,20 +123,21 @@ struct DBusFdConnection {
 impl DBusFdConnection {
     #[staticmethod]
     fn connect() -> Self {
-        let stream = UnixStream::connect(FD_SOCKET_PATH).unwrap();
+        let sock = UnixDatagram::unbound().unwrap();
+        sock.connect(FD_SOCKET_PATH).unwrap();
         Self {
-            stream,
+            sock,
             buf: [0; 4096],
         }
     }
 
     fn send_fd(&self, data: Bytes, fd: RawFd) {
-        self.stream.send_with_fd(&data, &[fd]).unwrap();
+        self.sock.send_with_fd(&data, &[fd]).unwrap();
     }
 
     fn receive_fd(&mut self) -> (Bytes, RawFd) {
         let mut fds = [0 as RawFd; 1];
-        let (n, _nfds) = self.stream.recv_with_fd(&mut self.buf, &mut fds).unwrap();
+        let (n, _nfds) = self.sock.recv_with_fd(&mut self.buf, &mut fds).unwrap();
         (self.buf[..n].to_vec(), fds[0])
     }
 }
