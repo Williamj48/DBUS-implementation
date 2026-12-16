@@ -18,7 +18,7 @@ def kill_stale_demo_processes():
     try:
         output = subprocess.check_output(["pgrep", "-f", "demo.py"], text=True)
     except subprocess.CalledProcessError:
-        return  # no matches, nothing to clean up
+        return
 
     my_pid = os.getpid()
     for line in output.splitlines():
