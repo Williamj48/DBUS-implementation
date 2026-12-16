@@ -115,7 +115,7 @@ if __name__ == "__main__":
     udp_conn = DBusConnection.open_dbus_connection()
 
     input("""Connections opened. 
-Now start the daemon bash: `cargo run` 
+Start main.rs: `cargo run` 
 Press Enter to continue the execution of the program""")
 
     test_udp(udp_conn)
